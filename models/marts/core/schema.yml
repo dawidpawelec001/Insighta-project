@@ -1,0 +1,24 @@
+# models/marts/core/schema.yml
+version: 2
+models:
+  - name: dim_tags
+    description: "Wymiar zawierający unikalne tagi/tematy."
+    columns:
+      - name: tag_id
+        description: "Unikalny klucz główny dla tagu."
+        tests:
+          - unique
+          - not_null
+      - name: tag_name
+        description: "Nazwa tagu (tematu)."
+
+  - name: fact_question_metrics
+    description: "Tabela faktów z kluczowymi metrykami luki w odpowiedziach."
+    columns:
+      - name: question_id
+        description: "Klucz główny pytania (klucz obcy)."
+        tests:
+          - unique
+          - not_null
+      - name: is_unanswered
+        description: "Wskaźnik: 1, jeśli pytanie nie ma zaakceptowanej odpowiedzi, 0 w przeciwnym razie."
